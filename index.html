@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffb7c5">
+    <meta name="description" content="萌萌烘焙屋 Moe Moe Bakery — 日本職人烘焙技術指導，選用北海道四葉奶油與日製鳥越麵粉，150 度低溫慢焙，將每一份心意凝結成您口中的治癒瞬間。">
+    <title>萌萌烘焙屋 Moe Moe Bakery | 品牌全功能官網</title>
+
+    <!-- Preconnect to third-party origins for faster font + image loads -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+
+    <!-- Tailwind CDN (kept per project decision — quick static deploy) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Preload above-the-fold hero image to reduce LCP -->
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=80"
+        fetchpriority="high">
+
+    <!-- Local styles -->
+    <link rel="stylesheet" href="./assets/styles.css">
+</head>
+
+<body class="pt-24">
+
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">跳到主要內容</a>
+
+    <!-- Navigation -->
+    <nav class="fixed top-4 left-4 right-4 z-50" aria-label="主選單">
+        <div class="max-w-6xl mx-auto flex items-center justify-between kawaii-border rounded-full px-6 md:px-8 py-3 shadow-lg bg-white relative">
+
+            <!-- Logo -->
+            <button type="button" data-target="home" class="flex items-center gap-3 cursor-pointer group bg-transparent border-0 p-0" aria-label="回到首頁">
+                <div class="w-10 h-10 bg-[#ffb7c5] kawaii-border rounded-full flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=100&q=80"
+                         alt="" width="40" height="40" decoding="async" class="object-cover w-full h-full">
+                </div>
+                <span class="text-xl font-black tracking-tighter hidden sm:block">萌萌烘焙屋</span>
+            </button>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex gap-8 font-bold text-sm" role="menubar">
+                <button type="button" data-target="home"    class="nav-btn hover:text-[#ff80ab] transition-all" role="menuitem">首頁</button>
+                <button type="button" data-target="menu"    class="nav-btn hover:text-[#ff80ab] transition-all" role="menuitem">美味清單</button>
+                <button type="button" data-target="craft"   class="nav-btn hover:text-[#ff80ab] transition-all" role="menuitem">職人精神</button>
+                <button type="button" data-target="order"   class="nav-btn hover:text-[#ff80ab] transition-all" role="menuitem">訂購流程</button>
+                <button type="button" data-target="storage" class="nav-btn hover:text-[#ff80ab] transition-all" role="menuitem">保存指南</button>
+            </div>
+
+            <!-- External Shop Link & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="https://your-store-link.com" target="_blank" rel="noopener noreferrer"
+                   class="bg-[#5d4037] text-white kawaii-border kawaii-shadow-sm px-5 py-2 rounded-full font-black text-sm btn-bounce block">
+                    官方商城 <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" id="mobile-menu-btn"
+                        class="lg:hidden text-2xl font-black text-[#5d4037] w-10 h-10 flex items-center justify-center kawaii-border rounded-full bg-[#fff5ba]"
+                        aria-label="開啟 / 關閉選單" aria-controls="mobile-menu" aria-expanded="false">
+                    <span aria-hidden="true">☰</span>
+                </button>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden absolute top-[110%] left-0 w-full bg-white kawaii-border rounded-[30px] shadow-xl p-6 flex-col gap-4 z-50">
+                <button type="button" data-target="home"    class="nav-btn text-left text-lg font-black hover:text-[#ff80ab]">首頁</button>
+                <button type="button" data-target="menu"    class="nav-btn text-left text-lg font-black hover:text-[#ff80ab]">美味清單</button>
+                <button type="button" data-target="craft"   class="nav-btn text-left text-lg font-black hover:text-[#ff80ab]">職人精神</button>
+                <button type="button" data-target="order"   class="nav-btn text-left text-lg font-black hover:text-[#ff80ab]">訂購流程</button>
+                <button type="button" data-target="storage" class="nav-btn text-left text-lg font-black hover:text-[#ff80ab]">保存指南</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+
+        <!-- ============ 首頁 ============ -->
+        <section id="page-home" class="page-content active" aria-labelledby="home-heading">
+            <!-- Hero -->
+            <header class="max-w-6xl mx-auto px-6 py-12 md:py-24 flex flex-col lg:flex-row items-center gap-10 md:gap-16">
+                <div class="flex-1 space-y-6 md:space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-[#a0e6ff] px-5 py-1.5 kawaii-border rounded-xl font-black text-xs md:text-sm rotate-[-1deg] kawaii-shadow-sm">
+                        <span aria-hidden="true">✨</span> 日本職人烘焙技術指導
+                    </div>
+                    <h1 id="home-heading" class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight">
+                        將生活的苦，<br>
+                        <span class="text-[#ff80ab] relative inline-block">
+                            用酥脆換掉
+                            <svg class="absolute -bottom-1 md:-bottom-2 left-0 w-full h-3 md:h-4 text-yellow-300 opacity-60" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q25 0 50 10 T100 10" fill="none" stroke="currentColor" stroke-width="8"/></svg>
+                        </span>
+                    </h1>
+                    <p class="text-base md:text-lg font-bold text-[#8d6e63] max-w-lg leading-relaxed mx-auto lg:mx-0">
+                        我們堅持選用北海道頂級發酵奶油與日製鳥越麵粉，透過 150 度低溫慢焙，將每一份心意凝結成您口中的治癒瞬間。
+                    </p>
+                    <div class="flex flex-wrap gap-4 md:gap-6 justify-center lg:justify-start pt-4">
+                        <button type="button" data-target="menu"  class="bg-[#e0b0ff] text-white kawaii-border kawaii-shadow p-4 md:p-5 rounded-[28px] font-black text-lg md:text-xl btn-bounce">探索所有口味 <span aria-hidden="true">🍪</span></button>
+                        <button type="button" data-target="order" class="bg-white kawaii-border kawaii-shadow-sm p-4 md:p-5 rounded-[28px] font-black text-lg md:text-xl btn-bounce">如何預訂</button>
+                    </div>
+                </div>
+                <div class="flex-1 w-full max-w-md lg:max-w-none relative mt-10 lg:mt-0">
+                    <div class="relative z-10 w-full aspect-square kawaii-border kawaii-shadow rounded-[50px] overflow-hidden animate-float bg-[#f3f4f6]">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1000&q=80"
+                             alt="金黃酥脆的手工餅乾特寫，展現烘焙職人的工藝"
+                             width="1000" height="1000" fetchpriority="high" decoding="async"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -top-4 md:-top-8 -right-4 md:-right-8 z-20 bg-white kawaii-border rounded-2xl px-4 md:px-6 py-2 md:py-3 font-black rotate-12 kawaii-shadow-sm text-sm md:text-base">100% 天然成分</div>
+                    <div class="absolute -bottom-4 md:-bottom-8 -left-4 md:-left-8 z-20 bg-[#fff5ba] kawaii-border rounded-2xl px-4 md:px-6 py-2 md:py-3 font-black -rotate-6 kawaii-shadow-sm text-sm md:text-base">接單後現做</div>
+                    <div class="absolute inset-0 bg-[#ffb7c5] kawaii-border rounded-[50px] -z-10 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"></div>
+                </div>
+            </header>
+
+            <!-- Why Us -->
+            <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t-4 border-dashed border-[#5d4037]/10" aria-labelledby="why-heading">
+                <div class="text-center mb-12 md:mb-16"><h2 id="why-heading" class="section-title">為什麼萌萌不一樣？</h2></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                    <article class="kawaii-card bg-[#fff5ba] p-8 md:p-10 text-center">
+                        <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-6 bg-white kawaii-border rounded-full flex items-center justify-center text-3xl md:text-4xl shadow-inner" aria-hidden="true">🌾</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4">極上素材嚴選</h3>
+                        <p class="font-bold text-[#8d6e63] text-sm leading-relaxed">為了極致奶香，我們只選用北海道四葉奶油，這份奢侈是我們對風味的誠實。</p>
+                    </article>
+                    <article class="kawaii-card bg-[#a0e6ff] p-8 md:p-10 text-center">
+                        <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-6 bg-white kawaii-border rounded-full flex items-center justify-center text-3xl md:text-4xl shadow-inner" aria-hidden="true">👩‍🍳</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4">職人低溫工法</h3>
+                        <p class="font-bold text-[#8d6e63] text-sm leading-relaxed">麵團需靜置熟成 24 小時。不追求產量，只追求每一口都能讓您感到幸福。</p>
+                    </article>
+                    <article class="kawaii-card bg-[#ffb7c5] p-8 md:p-10 text-center">
+                        <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-6 bg-white kawaii-border rounded-full flex items-center justify-center text-3xl md:text-4xl shadow-inner" aria-hidden="true">🎁</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4">感性插畫包裝</h3>
+                        <p class="font-bold text-[#8d6e63] text-sm leading-relaxed">每一盒都是精心繪製的藝術，無論是彌月或是送禮，都能體現您的品味。</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Best Sellers -->
+            <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 bg-[#e0b0ff]/10 rounded-[40px] md:rounded-[60px] mb-16 md:mb-24" aria-labelledby="best-heading">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 id="best-heading" class="section-title" style="background: var(--kawaii-pink);">本月必嚐人氣王 <span aria-hidden="true">🏆</span></h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                    <article class="kawaii-card group">
+                        <div class="img-zoom-container relative">
+                            <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80"
+                                 alt="法芙娜苦甜巧克力餅乾"
+                                 width="600" height="450" loading="lazy" decoding="async"
+                                 class="img-zoom"
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                            <div class="absolute top-4 left-4 bg-red-400 text-white font-black px-3 py-1 rounded-full kawaii-border text-xs z-10">NO.1</div>
+                        </div>
+                        <div class="p-6 md:p-8 flex flex-col flex-1">
+                            <h3 class="text-xl md:text-2xl font-black mb-3">法芙娜醇可可餅</h3>
+                            <p class="text-sm font-bold text-[#8d6e63] mb-6 flex-1">70% 苦甜巧克力深邃滋味，成人的療癒系甜點。</p>
+                            <button type="button" data-target="menu" class="block w-full text-center bg-[#5d4037] text-white kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">看詳細介紹</button>
+                        </div>
+                    </article>
+                    <article class="kawaii-card group">
+                        <div class="img-zoom-container relative">
+                            <img src="https://images.unsplash.com/photo-1515037028865-0a2a82603f7c?auto=format&fit=crop&w=600&q=80"
+                                 alt="小山園抹茶夾心餅乾"
+                                 width="600" height="450" loading="lazy" decoding="async"
+                                 class="img-zoom"
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                        </div>
+                        <div class="p-6 md:p-8 flex flex-col flex-1">
+                            <h3 class="text-xl md:text-2xl font-black mb-3">小山園抹茶夾心</h3>
+                            <p class="text-sm font-bold text-[#8d6e63] mb-6 flex-1">嚴選宇治一番茶，微苦回甘的抹香在舌尖繚繞。</p>
+                            <button type="button" data-target="menu" class="block w-full text-center bg-[#5d4037] text-white kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">看詳細介紹</button>
+                        </div>
+                    </article>
+                    <article class="kawaii-card group">
+                        <div class="img-zoom-container relative">
+                            <img src="https://images.unsplash.com/photo-1509365465974-eb1937407180?auto=format&fit=crop&w=600&q=80"
+                                 alt="檸檬糖霜餅乾"
+                                 width="600" height="450" loading="lazy" decoding="async"
+                                 class="img-zoom"
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                        </div>
+                        <div class="p-6 md:p-8 flex flex-col flex-1">
+                            <h3 class="text-xl md:text-2xl font-black mb-3">初戀檸檬糖霜</h3>
+                            <p class="text-sm font-bold text-[#8d6e63] mb-6 flex-1">屏東綠檸檬鮮搾，薄脆口感中帶出清爽酸甜。</p>
+                            <button type="button" data-target="menu" class="block w-full text-center bg-[#5d4037] text-white kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">看詳細介紹</button>
+                        </div>
+                    </article>
+                </div>
+                <div class="text-center mt-12 md:mt-16">
+                    <button type="button" data-target="menu" class="text-base md:text-lg font-black underline underline-offset-8 decoration-[#ff80ab] decoration-4 hover:text-[#ff80ab] transition-all">
+                        查看全系列 9 款美味清單 →
+                    </button>
+                </div>
+            </section>
+
+            <!-- Brand Story -->
+            <section class="max-w-6xl mx-auto px-6 py-16 md:py-24" aria-labelledby="story-heading">
+                <div class="flex flex-col lg:flex-row items-center gap-10 md:gap-16">
+                    <div class="w-full lg:w-1/2 aspect-video kawaii-border kawaii-shadow rounded-[30px] md:rounded-[40px] overflow-hidden bg-[#f3f4f6]">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80"
+                             alt="烘焙師在廚房揉製麵團"
+                             width="1000" height="563" loading="lazy" decoding="async"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+                        <h2 id="story-heading" class="text-3xl md:text-4xl font-black">一份「可食用」的幸福</h2>
+                        <p class="text-base md:text-lg font-bold text-[#8d6e63] leading-relaxed">
+                            萌萌烘焙屋創立於一個下著午後雷陣雨的客廳。當時只是想為沮喪的朋友烤一盤餅乾，沒想到那種「心靈被治癒」的瞬間，成了我們不變的初衷。<br><br>
+                            每一塊餅乾都是職人手感的溫度，這不是最高效率的做法，但卻是餅乾「該有的樣子」。
+                        </p>
+                        <button type="button" data-target="craft" class="bg-[#fff5ba] kawaii-border kawaii-shadow-sm px-8 py-3 rounded-full font-black btn-bounce">走進職人工坊 <span aria-hidden="true">↗</span></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t-4 border-dashed border-[#5d4037]/10" aria-labelledby="testi-heading">
+                <div class="text-center mb-12 md:mb-16"><h2 id="testi-heading" class="section-title">來自村民們的好評</h2></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                    <figure class="bg-white kawaii-border p-6 md:p-8 rounded-[30px] md:rounded-[40px] kawaii-shadow-sm flex flex-col relative mt-4 md:mt-0">
+                        <div class="text-3xl absolute -top-5 -left-2" aria-hidden="true">✨</div>
+                        <blockquote class="font-bold italic text-[#8d6e63] mb-6 md:mb-8 leading-relaxed text-sm">「完全被抹茶那層淡淡的苦韻給驚艷到了！這絕對是我吃過最有質感的抹茶餅乾。」</blockquote>
+                        <figcaption class="mt-auto flex items-center gap-4 border-t-2 border-dashed pt-4">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80"
+                                 alt="" width="48" height="48" loading="lazy" decoding="async"
+                                 class="w-10 h-10 md:w-12 md:h-12 kawaii-border rounded-full object-cover">
+                            <span class="font-black text-xs md:text-sm">甜點部落客 莉莉安</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="bg-[#fff5ba] kawaii-border p-6 md:p-8 rounded-[30px] md:rounded-[40px] kawaii-shadow-sm flex flex-col relative mt-4 md:mt-0">
+                        <div class="text-3xl absolute -top-5 -left-2" aria-hidden="true">🍪</div>
+                        <blockquote class="font-bold italic text-[#8d6e63] mb-6 md:mb-8 leading-relaxed text-sm">「彌月禮盒選了這家，包裝跟內容物都大受好評。老闆很細心，非常推薦！」</blockquote>
+                        <figcaption class="mt-auto flex items-center gap-4 border-t-2 border-dashed pt-4">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                                 alt="" width="48" height="48" loading="lazy" decoding="async"
+                                 class="w-10 h-10 md:w-12 md:h-12 kawaii-border rounded-full object-cover">
+                            <span class="font-black text-xs md:text-sm">新婚人夫 阿祥</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="bg-white kawaii-border p-6 md:p-8 rounded-[30px] md:rounded-[40px] kawaii-shadow-sm flex flex-col relative mt-4 md:mt-0">
+                        <div class="text-3xl absolute -top-5 -left-2" aria-hidden="true">🌸</div>
+                        <blockquote class="font-bold italic text-[#8d6e63] mb-6 md:mb-8 leading-relaxed text-sm">「檸檬口味超清爽，夏天配茶真的很完美。雖然單價高一點，但吃得出食材的頂級。」</blockquote>
+                        <figcaption class="mt-auto flex items-center gap-4 border-t-2 border-dashed pt-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80"
+                                 alt="" width="48" height="48" loading="lazy" decoding="async"
+                                 class="w-10 h-10 md:w-12 md:h-12 kawaii-border rounded-full object-cover">
+                            <span class="font-black text-xs md:text-sm">下午茶控 小圓</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============ 美味清單 ============ -->
+        <section id="page-menu" class="page-content" aria-labelledby="menu-heading" hidden>
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <div class="text-center mb-12 md:mb-16">
+                    <h1 id="menu-heading" class="section-title">全系列美味清單 <span aria-hidden="true">🍪</span></h1>
+                    <p class="font-bold text-[#8d6e63]">嚴選九款核心口味，滿足您的挑剔味蕾</p>
+                </div>
+
+                <div class="space-y-20 md:space-y-24">
+                    <!-- 經典 -->
+                    <section aria-labelledby="classic-heading">
+                        <h2 id="classic-heading" class="text-2xl md:text-3xl font-black mb-8 md:mb-10 border-l-8 border-[#a0e6ff] pl-4 md:pl-5">經典原味系列</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"
+                                         alt="北海道奶油圓餅" width="600" height="450" loading="lazy" decoding="async" class="img-zoom">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">北海道奶油圓餅</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">最純粹的乳香，選用發酵奶油帶出細緻層次感。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#ffb7c5] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80"
+                                         alt="法芙娜巧克餅" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">法芙娜巧克餅</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">70% 苦甜巧克力與發酵奶油的極致融合。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#ffb7c5] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1557089706-68d02dbda277?auto=format&fit=crop&w=600&q=80"
+                                         alt="海鹽焦糖酥餅" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">海鹽焦糖酥餅</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">手工熬煮太妃焦糖，微鹹海鹽點綴驚喜感。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#ffb7c5] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- 茶香 -->
+                    <section aria-labelledby="tea-heading">
+                        <h2 id="tea-heading" class="text-2xl md:text-3xl font-black mb-8 md:mb-10 border-l-8 border-[#fff5ba] pl-4 md:pl-5">日式茶香系列</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1515037028865-0a2a82603f7c?auto=format&fit=crop&w=600&q=80"
+                                         alt="小山園抹茶夾心" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">小山園抹茶夾心</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">一番茶等級注入，濃郁抹味與甘甜優雅共舞。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#a0e6ff] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80"
+                                         alt="京都焙茶薄酥" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">京都焙茶薄酥</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">炭焙煙燻茶韻，低甜度最適合搭配午後熱茶。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#a0e6ff] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1509365465974-eb1937407180?auto=format&fit=crop&w=600&q=80"
+                                         alt="茉莉茶雪球" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">茉莉茶雪球</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">清新花香與薄雪糖粉，輕盈得像初春的風。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#a0e6ff] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- 限定 -->
+                    <section class="pb-12" aria-labelledby="limited-heading">
+                        <h2 id="limited-heading" class="text-2xl md:text-3xl font-black mb-8 md:mb-10 border-l-8 border-[#ffb7c5] pl-4 md:pl-5">期間限定系列</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1509365465974-eb1937407180?auto=format&fit=crop&w=600&q=80"
+                                         alt="初戀檸檬糖霜" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">初戀檸檬糖霜</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">屏東綠檸檬鮮搾，薄脆糖霜覆蓋清爽酸甜。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#fff5ba] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1612240498936-65f5101365d2?auto=format&fit=crop&w=600&q=80"
+                                         alt="紅絲絨起司夾心" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">紅絲絨起司夾心</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">微酸起司奶霜夾心，浪漫紅白配色華麗感。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#fff5ba] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                            <article class="kawaii-card">
+                                <div class="img-zoom-container">
+                                    <img src="https://images.unsplash.com/photo-1525648199593-ce5c442d7153?auto=format&fit=crop&w=600&q=80"
+                                         alt="蜂蜜燕麥果乾" width="600" height="450" loading="lazy" decoding="async" class="img-zoom"
+                                         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80'">
+                                </div>
+                                <div class="p-6 md:p-8 flex flex-col flex-1">
+                                    <h3 class="text-xl md:text-2xl font-black mb-3">蜂蜜燕麥果乾</h3>
+                                    <p class="text-sm font-bold text-[#8d6e63] mb-8 flex-1">在地蜂蜜與蔓越莓，口感豐富且健康低負擔。</p>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#fff5ba] kawaii-border py-3 rounded-2xl font-black btn-bounce mt-auto">前往選購 <span aria-hidden="true">↗</span></a>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 職人精神 ============ -->
+        <section id="page-craft" class="page-content" aria-labelledby="craft-heading" hidden>
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <div class="text-center mb-12 md:mb-16">
+                    <div class="section-title">職人精神．極上素材 <span aria-hidden="true">👨‍🍳</span></div>
+                    <h1 id="craft-heading" class="text-3xl md:text-4xl font-black">堅持，只為了那一刻的幸福感</h1>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center mb-16 md:mb-24 text-center lg:text-left">
+                    <div class="relative kawaii-border kawaii-shadow rounded-[30px] md:rounded-[40px] overflow-hidden aspect-square bg-[#f3f4f6]">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80"
+                             alt="烘焙原料特寫：麵粉、奶油與海鹽"
+                             width="1000" height="1000" loading="lazy" decoding="async"
+                             class="w-full h-full object-cover">
+                        <div class="ingredient-label top-6 left-6 md:top-10 md:left-10" aria-hidden="true">🇯🇵 日本鳥越小麥粉</div>
+                        <div class="ingredient-label bottom-16 right-6 md:bottom-20 md:right-10" aria-hidden="true">🐄 北海道發酵奶油</div>
+                        <div class="ingredient-label top-1/2 left-10 md:left-20" aria-hidden="true">🧂 沖繩手工海鹽</div>
+                    </div>
+                    <div class="space-y-6">
+                        <h2 class="text-2xl md:text-3xl font-black text-[#ff80ab]">素材自慢：我們的誠實配方</h2>
+                        <p class="text-base md:text-lg font-bold text-[#8d6e63] leading-relaxed">
+                            萌萌不使用人工香精。我們親自採購北海道四葉奶油，利用其獨特的工法帶出的微酸乳香，配合日本進口鳥越麵粉的細緻質地，將最純粹的「治癒」呈現給您。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 pb-12">
+                    <article class="kawaii-card bg-[#fff5ba] p-8 md:p-10 text-center">
+                        <div class="text-4xl md:text-5xl mb-6" aria-hidden="true">🕐</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4">24H 低溫熟成</h3>
+                        <p class="font-bold text-[#8d6e63] text-sm">麵團必須靜置一晝夜，讓水分與麵粉充分融合，口感才札實。</p>
+                    </article>
+                    <article class="kawaii-card bg-[#a0e6ff] p-8 md:p-10 text-center">
+                        <div class="text-4xl md:text-5xl mb-6" aria-hidden="true">🤲</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4">職人手感揉製</h3>
+                        <p class="font-bold text-[#8d6e63] text-sm">拒絕機器。師傅指尖的溫度能確保每一片餅乾的最佳品質。</p>
+                    </article>
+                    <article class="kawaii-card bg-[#ffb7c5] p-8 md:p-10 text-center">
+                        <div class="text-4xl md:text-5xl mb-6" aria-hidden="true">🌡️</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4">150 度精準慢焙</h3>
+                        <p class="font-bold text-[#8d6e63] text-sm">精密計算每一分鐘的溫差變化。鎖住最動人的焦糖香氣。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 訂購流程 ============ -->
+        <section id="page-order" class="page-content" aria-labelledby="order-heading" hidden>
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <div class="text-center mb-16 md:mb-24">
+                    <div class="section-title" style="background: var(--kawaii-purple);">訂購流程．美味預約 <span aria-hidden="true">📝</span></div>
+                    <h1 id="order-heading" class="text-3xl md:text-4xl font-black text-center mb-6">簡單幾步，美味到手</h1>
+                </div>
+
+                <section class="mb-24 md:mb-32" aria-labelledby="personal-heading">
+                    <div class="flex items-center gap-3 md:gap-4 mb-16 md:mb-20 justify-center">
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-[#ffb7c5] kawaii-border rounded-xl flex items-center justify-center text-xl md:text-2xl" aria-hidden="true">🛒</div>
+                        <h2 id="personal-heading" class="text-2xl md:text-3xl font-black underline decoration-[#ffb7c5] decoration-8 underline-offset-4">個人小額訂購流程</h2>
+                    </div>
+                    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 md:gap-x-8 gap-y-12 md:gap-y-16 list-none p-0">
+                        <li class="order-step-container mt-4 sm:mt-0">
+                            <div class="step-badge" aria-hidden="true">1</div>
+                            <div class="kawaii-card bg-white p-6 md:p-10 text-center pt-12 md:pt-16 shadow-lg">
+                                <h3 class="font-black text-lg md:text-xl mb-3">挑選口味</h3>
+                                <p class="text-sm font-bold text-[#8d6e63]">在美味清單尋找心儀餅乾品項。</p>
+                            </div>
+                        </li>
+                        <li class="order-step-container mt-4 sm:mt-0">
+                            <div class="step-badge" aria-hidden="true">2</div>
+                            <div class="kawaii-card bg-white p-6 md:p-10 text-center pt-12 md:pt-16 shadow-lg">
+                                <h3 class="font-black text-lg md:text-xl mb-3">商城下單</h3>
+                                <p class="text-sm font-bold text-[#8d6e63]">跳轉至官網完成付款。</p>
+                            </div>
+                        </li>
+                        <li class="order-step-container mt-4 sm:mt-0">
+                            <div class="step-badge" aria-hidden="true">3</div>
+                            <div class="kawaii-card bg-white p-6 md:p-10 text-center pt-12 md:pt-16 shadow-lg">
+                                <h3 class="font-black text-lg md:text-xl mb-3">接單現做</h3>
+                                <p class="text-sm font-bold text-[#8d6e63]">收到訂單後 3-5 日內新鮮烘焙。</p>
+                            </div>
+                        </li>
+                        <li class="order-step-container mt-4 sm:mt-0">
+                            <div class="step-badge" aria-hidden="true">4</div>
+                            <div class="kawaii-card bg-white p-6 md:p-10 text-center pt-12 md:pt-16 shadow-lg">
+                                <h3 class="font-black text-lg md:text-xl mb-3">酥脆到家</h3>
+                                <p class="text-sm font-bold text-[#8d6e63]">低溫配送，維持完美酥度。</p>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section class="bg-[#fff5ba] kawaii-border rounded-[30px] md:rounded-[50px] p-8 md:p-12 kawaii-shadow mb-16 md:mb-24" aria-labelledby="biz-heading">
+                    <div class="flex flex-col lg:flex-row items-center gap-10 md:gap-16">
+                        <div class="w-full lg:w-2/5 aspect-square kawaii-border rounded-[30px] md:rounded-[40px] overflow-hidden bg-[#f3f4f6]">
+                            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80"
+                                 alt="企業禮盒精緻包裝" width="800" height="800" loading="lazy" decoding="async"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-full lg:w-3/5 space-y-6 md:space-y-8">
+                            <h2 id="biz-heading" class="text-2xl md:text-3xl font-black flex items-center gap-3 md:gap-4"><span aria-hidden="true">🎁</span> 企業/大宗/彌月預約</h2>
+                            <p class="font-bold text-base md:text-lg text-[#8d6e63]">針對 30 盒以上的客製化商務或節慶需求：</p>
+                            <ol class="space-y-4 md:space-y-6 list-none p-0">
+                                <li class="flex items-center gap-3 md:gap-4"><span class="w-8 h-8 md:w-10 md:h-10 bg-white kawaii-border rounded-full flex items-center justify-center font-black flex-shrink-0" aria-hidden="true">1</span><p class="font-bold text-xs md:text-sm">聯繫專員預約諮詢。</p></li>
+                                <li class="flex items-center gap-3 md:gap-4"><span class="w-8 h-8 md:w-10 md:h-10 bg-white kawaii-border rounded-full flex items-center justify-center font-black flex-shrink-0" aria-hidden="true">2</span><p class="font-bold text-xs md:text-sm">選定客製化包裝與小卡方案。</p></li>
+                                <li class="flex items-center gap-3 md:gap-4"><span class="w-8 h-8 md:w-10 md:h-10 bg-white kawaii-border rounded-full flex items-center justify-center font-black flex-shrink-0" aria-hidden="true">3</span><p class="font-bold text-xs md:text-sm">排程生產與支付預付款。</p></li>
+                                <li class="flex items-center gap-3 md:gap-4"><span class="w-8 h-8 md:w-10 md:h-10 bg-white kawaii-border rounded-full flex items-center justify-center font-black flex-shrink-0" aria-hidden="true">4</span><p class="font-bold text-xs md:text-sm">指定日期多點低溫配送。</p></li>
+                            </ol>
+                            <button type="button" class="bg-[#5d4037] text-white kawaii-border kawaii-shadow-sm px-6 md:px-8 py-3 rounded-full font-black btn-bounce w-full sm:w-auto">立即預約諮詢 <span aria-hidden="true">↗</span></button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- ============ 保存指南 ============ -->
+        <section id="page-storage" class="page-content" aria-labelledby="storage-heading" hidden>
+            <div class="max-w-6xl mx-auto px-6 py-12">
+                <div class="text-center mb-12 md:mb-16">
+                    <div class="section-title" style="background: var(--kawaii-blue);">保存指南．最佳賞味 <span aria-hidden="true">📦</span></div>
+                    <h1 id="storage-heading" class="text-3xl md:text-4xl font-black text-center mb-6">如何留住這份新鮮酥脆？</h1>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16 md:mb-20">
+                    <article class="kawaii-card bg-[#fff5ba] p-8 md:p-10 flex flex-col sm:flex-row items-center gap-6 md:gap-8 text-center sm:text-left">
+                        <div class="w-20 h-20 md:w-24 md:h-24 bg-white kawaii-border rounded-[24px] md:rounded-[30px] flex items-center justify-center text-4xl md:text-5xl flex-shrink-0" aria-hidden="true">☀️</div>
+                        <div>
+                            <h2 class="text-xl md:text-2xl font-black">常溫保存</h2>
+                            <p class="text-3xl md:text-4xl font-black text-[#ff80ab] my-1">14 天</p>
+                            <p class="text-xs font-bold opacity-60">陰涼通風處，避免陽光直射。</p>
+                        </div>
+                    </article>
+                    <article class="kawaii-card bg-[#a0e6ff] p-8 md:p-10 flex flex-col sm:flex-row items-center gap-6 md:gap-8 text-center sm:text-left">
+                        <div class="w-20 h-20 md:w-24 md:h-24 bg-white kawaii-border rounded-[24px] md:rounded-[30px] flex items-center justify-center text-4xl md:text-5xl flex-shrink-0" aria-hidden="true">❄️</div>
+                        <div>
+                            <h2 class="text-xl md:text-2xl font-black">冷藏保存</h2>
+                            <p class="text-3xl md:text-4xl font-black text-[#ff80ab] my-1">30 天</p>
+                            <p class="text-xs font-bold opacity-60">密封保存，食用前取出回溫 10 分鐘。</p>
+                        </div>
+                    </article>
+                </div>
+
+                <section class="max-w-4xl mx-auto space-y-6 md:space-y-8 pb-12" aria-labelledby="qa-heading">
+                    <h2 id="qa-heading" class="text-xl md:text-2xl font-black text-center mb-8 md:mb-10 underline decoration-yellow-300 decoration-8 underline-offset-4">美味 Q&amp;A <span aria-hidden="true">🍰</span></h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 text-xs md:text-sm">
+                        <article class="kawaii-card p-6 md:p-8 bg-white"><h3 class="font-black mb-2 text-sm md:text-base">Q：收到後餅乾有點軟？</h3><p class="font-bold opacity-70">A：北海道奶油含量高，運送若遇高溫可能略軟，建議冷藏 15 分鐘後再享用。</p></article>
+                        <article class="kawaii-card p-6 md:p-8 bg-white"><h3 class="font-black mb-2 text-sm md:text-base">Q：可以用氣炸鍋回烤嗎？</h3><p class="font-bold opacity-70">A：可以！160 度預熱回烤 2 分鐘，像現烤出爐一樣香氣爆發。</p></article>
+                        <article class="kawaii-card p-6 md:p-8 bg-white"><h3 class="font-black mb-2 text-sm md:text-base">Q：送人的話何時下單？</h3><p class="font-bold opacity-70">A：建議在預定日期前 7 天下標。我們堅持現做，確保最新鮮。</p></article>
+                        <article class="kawaii-card p-6 md:p-8 bg-white"><h3 class="font-black mb-2 text-sm md:text-base">Q：餅乾內的黑點是什麼？</h3><p class="font-bold opacity-70">A：那是頂級「天然香草籽」，請安心享用。</p></article>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white kawaii-border-t py-12 md:py-20 px-6 mt-12" aria-labelledby="footer-heading">
+        <h2 id="footer-heading" class="sr-only">網站頁尾</h2>
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-8 justify-between">
+            <!-- Logo & Info -->
+            <div class="w-full lg:w-1/4 space-y-4 md:space-y-6 text-center lg:text-left">
+                <div class="flex items-center justify-center lg:justify-start gap-2">
+                    <div class="w-8 h-8 bg-[#ffb7c5] kawaii-border rounded-full flex items-center justify-center" aria-hidden="true">🍪</div>
+                    <span class="text-xl font-black tracking-tighter">萌萌烘焙屋</span>
+                </div>
+                <p class="text-xs md:text-sm font-bold text-[#8d6e63] leading-relaxed">
+                    致力於透過手工餅乾，<br>為您的生活帶入一點溫柔與甜度。
+                </p>
+                <div class="flex justify-center lg:justify-start gap-3 md:gap-4">
+                    <a href="#" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 md:w-10 md:h-10 bg-[#a0e6ff] kawaii-border rounded-full flex items-center justify-center hover:bg-white transition-all text-sm md:text-base">f</a>
+                    <a href="#" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 md:w-10 md:h-10 bg-[#ffb7c5] kawaii-border rounded-full flex items-center justify-center hover:bg-white transition-all text-sm md:text-base">i</a>
+                </div>
+            </div>
+
+            <!-- Links Grid -->
+            <nav class="w-full lg:flex-1 grid grid-cols-2 gap-6 md:gap-8 text-center lg:text-left" aria-label="頁尾導覽">
+                <div>
+                    <h3 class="font-black mb-4 md:mb-6 border-b-2 border-dashed border-[#5d4037]/20 pb-2 inline-block">品牌選單</h3>
+                    <ul class="text-xs md:text-sm font-bold space-y-3 opacity-60 list-none p-0">
+                        <li><button type="button" data-target="menu" class="hover:text-[#ff80ab] bg-transparent border-0 p-0">美味清單</button></li>
+                        <li><button type="button" data-target="craft" class="hover:text-[#ff80ab] bg-transparent border-0 p-0">職人精神</button></li>
+                        <li><button type="button" data-target="order" class="hover:text-[#ff80ab] bg-transparent border-0 p-0">訂購流程</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-black mb-4 md:mb-6 border-b-2 border-dashed border-[#5d4037]/20 pb-2 inline-block">服務支援</h3>
+                    <ul class="text-xs md:text-sm font-bold space-y-3 opacity-60 list-none p-0">
+                        <li><button type="button" data-target="storage" class="hover:text-[#ff80ab] bg-transparent border-0 p-0">保存指南</button></li>
+                        <li><a href="#" class="hover:text-[#ff80ab]">聯絡我們</a></li>
+                        <li><a href="#" class="hover:text-[#ff80ab]">隱私政策</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Newsletter -->
+            <div class="w-full lg:w-1/3">
+                <form class="bg-[#fff5ba] p-6 md:p-8 kawaii-border rounded-[30px] md:rounded-[40px] kawaii-shadow-sm flex flex-col items-center lg:items-start text-center lg:text-left h-full" onsubmit="event.preventDefault();">
+                    <h3 class="font-black mb-2 md:mb-4 text-lg md:text-xl flex items-center gap-2">追蹤萌萌 <span aria-hidden="true">💌</span></h3>
+                    <p class="text-xs font-bold mb-4 md:mb-6 text-[#8d6e63] leading-relaxed">
+                        訂閱通訊，搶先獲得口味上市資訊！
+                    </p>
+                    <div class="flex flex-col gap-2 md:gap-3 w-full max-w-sm mx-auto lg:mx-0">
+                        <label for="newsletter-email" class="sr-only">電子郵件</label>
+                        <input id="newsletter-email" type="email" required placeholder="電子郵件"
+                               autocomplete="email"
+                               class="kawaii-border rounded-xl md:rounded-2xl px-3 md:px-4 py-2 md:py-3 text-xs md:text-sm focus:outline-none focus:ring-2 ring-[#ffb7c5] w-full bg-white/80">
+                        <button type="submit" class="bg-[#5d4037] text-white font-black py-2 md:py-3 rounded-xl md:rounded-2xl text-xs md:text-sm btn-bounce kawaii-shadow-sm w-full">
+                            立即訂閱
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto text-center mt-12 md:mt-20 pt-8 md:pt-10 border-t-4 border-[#fffaf0]">
+            <p class="text-[10px] font-black text-[#8d6e63] tracking-widest uppercase opacity-40">
+                © 2026 MOE MOE BAKERY CO. | 官方形象展示
+            </p>
+        </div>
+    </footer>
+
+    <!-- App script -->
+    <script src="./assets/script.js" defer></script>
+</body>
+
+</html>
